@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= item.наименование %></title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .nav {
+            background-color: white;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .nav a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+        .nav a:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .user-info {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-profile-link {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            padding: 5px 15px;
+            background-color: #f0f4f8;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .user-profile-link:hover {
+            background-color: #e0e8f0;
+            transform: translateY(-2px);
+        }
+        .user-login {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+        .user-role {
+            font-size: 0.8em;
+            color: #667eea;
+            background: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-top: 2px;
+        }
+        .logout {
+            background-color: #f44336;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .logout:hover {
+            background-color: #d32f2f;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4CAF50;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .info-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .info-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            font-size: 1.2em;
+            color: #333;
+            font-weight: 600;
+        }
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .status-1 { background: #4CAF50; color: white; }
+        .status-2 { background: #ff9800; color: white; }
+        .status-3 { background: #f44336; color: white; }
+        .status-4 { background: #9e9e9e; color: white; }
+        .stats-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #c8e6c9;
+        }
+        .stats-row:last-child {
+            border-bottom: none;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .Выдано { background: #fff3cd; color: #856404; }
+        .Просрочено { background: #f8d7da; color: #721c24; }
+        .Возвращено { background: #d4edda; color: #155724; }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Главная</a>
+        <a href="/items">Предметы</a>
+        <a href="/take-item">Взять предмет</a>
+        <% if (user && user.роль === 'Администратор') { %>
+            <a href="/employees">Сотрудники</a>
+        <% } %>
+        <a href="/profile">Профиль</a>
+        
+        <div class="user-info">
+            <a href="/profile" class="user-profile-link">
+                <span class="user-login"><%= user.логин %></span>
+                <span class="user-role"><%= user.роль %></span>
+            </a>
+            <a href="/logout" class="logout">Выйти</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h1><%= item.наименование %></h1>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Тип</div>
+                    <div class="info-value"><%= item.тип %></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Инвентарный номер</div>
+                    <div class="info-value"><%= item.инвентарныйНомер %></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Статус</div>
+                    <div class="info-value">
+                        <span class="status-badge status-<%= item.статусId %>">
+                            <%= item.статус %>
+                        </span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Макс. срок</div>
+                    <div class="info-value"><%= item.макс_срок_дней %> дней</div>
+                </div>
+            </div>
+
+            <h2>📊 Статистика использования</h2>
+            <div class="stats-box">
+                <div class="stats-row">
+                    <span>Всего выдач:</span>
+                    <strong><%= stats.всего_выдач || 0 %></strong>
+                </div>
+                <div class="stats-row">
+                    <span>Сейчас на руках:</span>
+                    <strong><%= stats.на_руках || 0 %></strong>
+                </div>
+                <div class="stats-row">
+                    <span>Возвращено:</span>
+                    <strong><%= stats.возвращено || 0 %></strong>
+                </div>
+                <div class="stats-row">
+                    <span>Просрочено:</span>
+                    <strong><%= stats.просрочено || 0 %></strong>
+                </div>
+            </div>
+
+            <h2>📜 Последние выдачи</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Сотрудник</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (history && history.length > 0) { 
+                        history.forEach(h => { %>
+                        <tr>
+                            <td><%= h.Сотрудник %></td>
+                            <td><%= new Date(h.датаВыдачи).toLocaleDateString('ru-RU') %></td>
+                            <td><span class="status <%= h.статус %>"><%= h.статус %></span></td>
+                        </tr>
+                    <% }); } else { %>
+                        <tr>
+                            <td colspan="3" style="text-align: center; padding: 20px;">Нет истории выдач</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+
+            <a href="/items" class="btn">← Назад к списку</a>
+        </div>
+    </div>
+</body>
+</html>
